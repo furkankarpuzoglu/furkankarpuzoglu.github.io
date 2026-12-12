@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmet Furkan Karpuzoglu</title>
-<meta name="description" content="Ahmet Furkan Karpuzoglu kişisel web sitesi">
+<meta name="description" content="Selçuk Üniversitesi’nde Bilgisayar Mühendisliği öğrencisi. Python ve C++ öğreniyorum, KuryeKalkan projesini geliştiriyorum.">
+<link rel="canonical" href="https://furkankarpuzoglu.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://furkankarpuzoglu.github.io/">
+<meta property="og:title" content="Ahmet Furkan Karpuzoglu">
+<meta property="og:description" content="Selçuk Üniversitesi’nde Bilgisayar Mühendisliği öğrencisi. Python ve C++ öğreniyorum, KuryeKalkan projesini geliştiriyorum.">
+<meta property="og:image" content="https://furkankarpuzoglu.github.io/onizleme.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
@@ -18,6 +28,8 @@
     --kapak-yazi: #ffded7;
     --vurgu: #ff6352;
     --link: #b52a1b;
+    --dusme: #c8321f;
+    --fren: #1f6fb2;
     color-scheme: light;
   }
   :root[data-tema="koyu"] {
@@ -27,6 +39,8 @@
     --cizgi: #294035;
     --kapak: #0a4730;
     --link: #ff8d80;
+    --dusme: #e8604c;
+    --fren: #3f8fd6;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
@@ -111,6 +125,7 @@
   h3 { margin: 0 0 .25rem; font-size: 1.5rem; line-height: 1.25; }
   h4 { margin: 2rem 0 .5rem; font-size: 1.125rem; }
   .bilgi { margin-top: 1.75rem; }
+  .iki .cv { margin-top: 1.25rem; }
   .iki > * { min-width: 0; }
   .proje ol { margin: 0; padding-left: 1.4rem; max-width: 38rem; }
   .proje li { margin-bottom: .6rem; padding-left: .3rem; }
@@ -127,6 +142,54 @@
   .proje code { font: inherit; }
   .komut { font-weight: 700; color: #fff; }
   .proje .not { color: var(--soluk); font-size: 1rem; }
+  .demo { margin-top: 1.25rem; }
+  .ayarlar { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.25rem; align-items: center; }
+  .ayarlar label { display: flex; justify-content: space-between; gap: 1rem; }
+  .ayarlar output { font-weight: 600; min-width: 5.2rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .ayarlar input { width: 100%; min-width: 0; height: 1.75rem; margin: 0; }
+  .s-dusme { accent-color: var(--dusme); }
+  .s-fren { accent-color: var(--fren); }
+  .demo .sayilar { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; margin-block: 1.5rem; }
+  .demo .sayilar div { display: block; padding: 0; }
+  .sayilar dt { display: flex; align-items: center; gap: .45rem; font-size: 1rem; }
+  .sayilar dd { font-size: 2rem; line-height: 1.15; }
+  circle.dusme, path.dusme { fill: var(--dusme); }
+  circle.fren, path.fren { fill: var(--fren); }
+  .demo .eksen { margin: 0; font-size: .9rem; color: var(--soluk); }
+  #grafik { position: relative; height: 280px; }
+  #grafik svg { display: block; touch-action: pan-y; }
+  #grafik text { fill: var(--soluk); font-size: 13px; font-variant-numeric: tabular-nums; }
+  #grafik .esik-yazi { fill: var(--yazi); paint-order: stroke; stroke: var(--zemin); stroke-width: 4px; }
+  .izgara { stroke: var(--cizgi); }
+  .cizgi { fill: none; stroke: var(--soluk); stroke-width: 1.5; stroke-linejoin: round; }
+  .esik { stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .esik.dusme { stroke: var(--dusme); }
+  .esik.fren { stroke: var(--fren); }
+  .isaret { stroke: var(--zemin); stroke-width: 2; }
+  .imlec { stroke: var(--yazi); pointer-events: none; }
+  #ipucu {
+    position: absolute; top: 4px; pointer-events: none; display: grid;
+    padding: .4rem .7rem; border-radius: 6px; white-space: nowrap;
+    background: var(--yazi); color: var(--zemin); font-size: .9rem; line-height: 1.35;
+  }
+  #ipucu[hidden] { display: none; }
+  .hata { color: var(--link) !important; font-weight: 600; }
+  .dugmeler { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+  .ikincil {
+    position: relative; display: inline-block; padding: .5rem 1.1rem; cursor: pointer;
+    font-family: inherit; font-size: 1rem; font-weight: 600; line-height: 1.4; color: var(--yazi); background: none;
+    border: 1px solid var(--soluk); border-radius: 99px; text-decoration: none;
+  }
+  .ikincil[hidden] { display: none; }
+  .ikincil:hover { background: var(--yazi); color: var(--zemin); }
+  .ikincil input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+  .ikincil input::file-selector-button { cursor: pointer; }
+  .ikincil:focus-within { outline: 3px solid var(--vurgu); outline-offset: 3px; }
+  summary { cursor: pointer; font-weight: 600; padding-block: .4rem; }
+  .tablo { max-height: 20rem; overflow: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: .4rem .75rem .4rem 0; border-bottom: 1px solid var(--cizgi); }
+  th { color: var(--soluk); font-weight: 400; }
   .kod { color: var(--link); font-weight: 600; }
   .sertifikalar { list-style: none; margin: 0; padding: 0; }
   .sertifikalar li + li { margin-top: 1.5rem; }
@@ -140,6 +203,7 @@
     .proje pre { padding-inline: 1rem; font-size: .8rem; }
     .iki { grid-template-columns: 1fr; }
     section { padding-block: 3.5rem; }
+    .ayarlar { grid-template-columns: 1fr; gap: .25rem; }
     dl div { grid-template-columns: 7rem 1fr; }
     .giris p { font-size: 1.2rem; }
     nav { column-gap: .8rem; font-size: .9rem; }
@@ -188,6 +252,7 @@
       <div><dt>Sınıf</dt><dd>1. sınıf</dd></div>
       <div><dt>Yazılım dilleri</dt><dd>Python, C++</dd></div>
     </dl>
+    <p class="cv"><a class="ikincil" href="ozgecmis.pdf" download="Ahmet-Furkan-Karpuzoglu-Ozgecmis.pdf">Özgeçmişimi indir (PDF)</a></p>
     </div>
   </section>
 
@@ -204,7 +269,40 @@
         <li><strong>Sınıflandırıyor.</strong> 25 m/s² üstünü düşme, 13 m/s² üstünü ani fren, kalanını normal sayıyor.</li>
       </ol>
 
-      <h4>Örnek çıktı</h4>
+      <h4 id="demo">Kendin dene</h4>
+      <p>Eşikleri kaydır, sonucun nasıl değiştiğini gör. Aynı hesap, Python yerine burada tarayıcında çalışıyor.</p>
+      <div class="demo">
+        <div class="ayarlar">
+          <label for="esik-dusme">Düşme eşiği <output id="deger-dusme" for="esik-dusme"></output></label>
+          <input type="range" id="esik-dusme" class="s-dusme" min="10" max="40" step="0.5" value="25">
+          <label for="esik-fren">Ani fren eşiği <output id="deger-fren" for="esik-fren"></output></label>
+          <input type="range" id="esik-fren" class="s-fren" min="10" max="40" step="0.5" value="13">
+        </div>
+        <dl class="sayilar" aria-live="polite">
+          <div><dt><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" class="dusme"/></svg>Düşme</dt><dd id="say-dusme"></dd></div>
+          <div><dt><svg width="12" height="12" aria-hidden="true"><path d="M6 0l6 6-6 6-6-6z" class="fren"/></svg>Ani fren</dt><dd id="say-fren"></dd></div>
+          <div><dt>Normal</dt><dd id="say-normal"></dd></div>
+        </dl>
+        <p class="eksen">Toplam ivme (m/s²)</p>
+        <div id="grafik"><div id="ipucu" hidden></div></div>
+        <p id="demo-durum" class="not" role="status"></p>
+        <div class="dugmeler">
+          <label class="ikincil">Kendi CSV dosyanı dene<input type="file" id="csv" accept=".csv,text/csv,text/plain"></label>
+          <button type="button" class="ikincil" id="sifirla">Eşikleri sıfırla</button>
+          <button type="button" class="ikincil" id="ornek-don" hidden>Örnek veriye dön</button>
+        </div>
+        <p class="not">Dosyan cihazından çıkmaz, hiçbir yere yüklenmez. Sütunlar sırayla zaman, x, y, z olmalı, değerler m/s² olmalı.</p>
+        <details>
+          <summary>Olayları tablo olarak göster</summary>
+          <div class="tablo"><table>
+            <thead><tr><th>Satır</th><th>Zaman (sn)</th><th>İvme (m/s²)</th><th>Olay</th></tr></thead>
+            <tbody id="olaylar"></tbody>
+          </table></div>
+          <p class="not" id="tablo-not"></p>
+        </details>
+      </div>
+
+      <h4>Python programının çıktısı</h4>
       <pre tabindex="0" aria-label="KuryeKalkan programının çıktısı"><code><span class="komut">py kurye_kalkan.py veri/ornek.csv</span>
 
 --- KuryeKalkan Özeti ---
@@ -285,5 +383,7 @@ En büyük ivme: 34.81 m/s² (satır 121)</code></pre>
     });
   }
 </script>
+<script src="ornek.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>
