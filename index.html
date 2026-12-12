@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ahmet Furkan Karpuzoglu</title>
+<title>Ahmet Furkan Karpuzoğlu</title>
 <meta name="description" content="Selçuk Üniversitesi’nde Bilgisayar Mühendisliği öğrencisi. Python ve C++ öğreniyorum, KuryeKalkan projesini geliştiriyorum.">
 <link rel="canonical" href="https://furkankarpuzoglu.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://furkankarpuzoglu.github.io/">
-<meta property="og:title" content="Ahmet Furkan Karpuzoglu">
+<meta property="og:title" content="Ahmet Furkan Karpuzoğlu">
 <meta property="og:description" content="Selçuk Üniversitesi’nde Bilgisayar Mühendisliği öğrencisi. Python ve C++ öğreniyorum, KuryeKalkan projesini geliştiriyorum.">
 <meta property="og:image" content="https://furkankarpuzoglu.github.io/onizleme.png">
 <meta property="og:image:width" content="1200">
@@ -193,7 +193,8 @@
   .kod { color: var(--link); font-weight: 600; }
   .sertifikalar { list-style: none; margin: 0; padding: 0; }
   .sertifikalar li + li { margin-top: 1.5rem; }
-  .sertifikalar p { color: var(--soluk); }
+  .sertifikalar p { color: var(--soluk); margin-bottom: .25rem; }
+  .sertifikalar cite { color: var(--yazi); }
 
   .iletisim a { color: var(--link); font-weight: 600; }
   .iletisim .posta { font-size: clamp(1.4rem, 4vw, 2.25rem); line-height: 1.2; overflow-wrap: anywhere; }
@@ -207,6 +208,7 @@
     dl div { grid-template-columns: 7rem 1fr; }
     .giris p { font-size: 1.2rem; }
     nav { column-gap: .8rem; font-size: .9rem; }
+    nav .genis { display: none; }
     #tema { padding-inline: .7rem; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -230,11 +232,12 @@
   <nav class="ic" aria-label="Ana menü">
     <a href="#hakkimda">Hakkımda</a>
     <a href="#projeler">Projeler</a>
+    <a href="#sertifikalar" class="genis">Sertifikalar</a>
     <a href="#iletisim">İletişim</a>
     <button id="tema" type="button">Koyu tema</button>
   </nav>
   <div class="ic giris">
-    <h1 id="isim">Ahmet Furkan Karpuzoglu</h1>
+    <h1 id="isim">Ahmet Furkan Karpuzoğlu</h1>
     <p>Selçuk Üniversitesi’nde Bilgisayar Mühendisliği birinci sınıf öğrencisiyim. Python ve C++ ile yazılım geliştirmeyi öğreniyorum.</p>
     <a class="dugme" href="#iletisim">Bana yaz</a>
   </div>
@@ -250,6 +253,7 @@
       <div><dt>Üniversite</dt><dd>Selçuk Üniversitesi</dd></div>
       <div><dt>Bölüm</dt><dd>Bilgisayar Mühendisliği</dd></div>
       <div><dt>Sınıf</dt><dd>1. sınıf</dd></div>
+      <div><dt>Lise</dt><dd>Adil Karaağaç Mesleki ve Teknik Anadolu Lisesi, Elektrik-Elektronik Teknolojisi (2024)</dd></div>
       <div><dt>Yazılım dilleri</dt><dd>Python, C++</dd></div>
     </dl>
     <p class="cv"><a class="ikincil" href="ozgecmis.pdf" download="Ahmet-Furkan-Karpuzoglu-Ozgecmis.pdf">Özgeçmişimi indir (PDF)</a></p>
@@ -317,14 +321,25 @@ En büyük ivme: 34.81 m/s² (satır 121)</code></pre>
     </article>
   </section>
 
-  <!-- SERTİFİKALAR: bilgiler gelince bu yorumu kaldır ve menüye linkini ekle
   <section id="sertifikalar" class="iki">
-    <h2>Sertifikalar</h2>
+    <h2>Sertifikalar ve belgeler</h2>
     <ul class="sertifikalar">
-      <li><h3>Sertifika adı</h3><p>Veren kurum, ay yıl</p></li>
+      <li>
+        <h3>Sözlü bildiri sunumu</h3>
+        <p><cite lang="en">Detecting Suspicious Turkish-Language Betting Domain Names from Certificate Transparency Logs Before Access Blocking</cite></p>
+        <p>Selçuk Üniversitesi 5. Uluslararası Teknoloji ve İnovasyon Öğrenci Sempozyumu, 19–22 Kasım 2026</p>
+      </li>
+      <li>
+        <h3>İş Yeri Açma Belgesi</h3>
+        <p>Elektrik-Elektronik Teknolojisi, Endüstriyel Bakım Onarım</p>
+        <p>Millî Eğitim Bakanlığı, Haziran 2024</p>
+      </li>
+      <li>
+        <h3>Girişimcilik eğitimi</h3>
+        <p>Konya Ticaret Odası Mesleki Eğitim Merkezi, 24 saat, Kasım 2021</p>
+      </li>
     </ul>
   </section>
-  -->
 
   <section id="iletisim" class="iki iletisim">
     <h2>İletişim</h2>
