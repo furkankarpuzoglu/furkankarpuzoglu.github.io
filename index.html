@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmet Furkan Karpuzoglu</title>
+<meta name="description" content="Ahmet Furkan Karpuzoglu kişisel web sitesi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<style>
+  :root {
+    --zemin: #f3f6f3;
+    --yazi: #10261c;
+    --soluk: #4d6156;
+    --cizgi: #c9d4cc;
+    --kapak: #0d5639;
+    --kapak-yazi: #ffded7;
+    --vurgu: #ff6352;
+    --link: #b52a1b;
+    color-scheme: light;
+  }
+  :root[data-tema="koyu"] {
+    --zemin: #0c1712;
+    --yazi: #e6eee8;
+    --soluk: #9db0a4;
+    --cizgi: #294035;
+    --kapak: #0a4730;
+    --link: #ff8d80;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--zemin);
+    color: var(--yazi);
+    font: 400 1.125rem/1.6 "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  }
+  a { color: inherit; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--vurgu); outline-offset: 3px; }
+  .ic { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+
+  /* Kapak */
+  .kapak {
+    background: var(--kapak);
+    color: var(--kapak-yazi);
+    min-height: 88svh;
+    display: flex;
+    flex-direction: column;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem 1.5rem;
+    padding-block: 1.25rem;
+    font-size: 1rem;
+  }
+  nav a { text-decoration: none; padding-block: .5rem; }
+  nav a:hover { text-decoration: underline; }
+  #tema {
+    margin-left: auto;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+    padding: .4rem 1rem;
+    cursor: pointer;
+  }
+  #tema:hover { background: var(--kapak-yazi); color: var(--kapak); }
+  .giris { margin-block: auto 0; padding-block: 3rem 4rem; }
+  h1 {
+    position: relative;
+    margin: 0;
+    font-size: clamp(3.25rem, 13vw, 10rem);
+    font-weight: 800;
+    line-height: .95;
+    letter-spacing: -.035em;
+  }
+  h1 .kelime { display: inline-block; white-space: nowrap; }
+  h1 .harf { display: inline-block; transition: transform .25s ease-out, color .25s; }
+  .giris p { max-width: 34rem; margin: 2rem 0 0; font-size: 1.375rem; line-height: 1.45; }
+  .dugme {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: .8rem 1.5rem;
+    border-radius: 99px;
+    background: var(--vurgu);
+    color: #23090a;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .dugme:hover { background: var(--kapak-yazi); }
+
+  /* Bölümler */
+  section { padding-block: 5rem; }
+  section + section { border-top: 1px solid var(--cizgi); }
+  .iki { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem 3rem; }
+  h2 { margin: 0; font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; }
+  .iki p { margin: 0 0 1rem; max-width: 38rem; }
+  .iki p:last-child { margin-bottom: 0; }
+
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-block: .7rem; }
+  dl div:first-child { padding-top: 0; }
+  dt { color: var(--soluk); }
+  dd { margin: 0; font-weight: 600; }
+
+  h3 { margin: 0 0 .25rem; font-size: 1.5rem; line-height: 1.25; }
+  h4 { margin: 2rem 0 .5rem; font-size: 1.125rem; }
+  .bilgi { margin-top: 1.75rem; }
+  .iki > * { min-width: 0; }
+  .proje ol { margin: 0; padding-left: 1.4rem; max-width: 38rem; }
+  .proje li { margin-bottom: .6rem; padding-left: .3rem; }
+  .proje pre {
+    margin: 0 0 1rem;
+    padding: 1.25rem 1.5rem;
+    max-width: 38rem;
+    overflow-x: auto;
+    border-radius: 10px;
+    background: var(--kapak);
+    color: var(--kapak-yazi);
+    font: 400 .95rem/1.6 "Cascadia Mono", Consolas, ui-monospace, monospace;
+  }
+  .proje code { font: inherit; }
+  .komut { font-weight: 700; color: #fff; }
+  .proje .not { color: var(--soluk); font-size: 1rem; }
+  .kod { color: var(--link); font-weight: 600; }
+  .sertifikalar { list-style: none; margin: 0; padding: 0; }
+  .sertifikalar li + li { margin-top: 1.5rem; }
+  .sertifikalar p { color: var(--soluk); }
+
+  .iletisim a { color: var(--link); font-weight: 600; }
+  .iletisim .posta { font-size: clamp(1.4rem, 4vw, 2.25rem); line-height: 1.2; overflow-wrap: anywhere; }
+  .sosyal { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+  @media (max-width: 44rem) {
+    .proje pre { padding-inline: 1rem; font-size: .8rem; }
+    .iki { grid-template-columns: 1fr; }
+    section { padding-block: 3.5rem; }
+    dl div { grid-template-columns: 7rem 1fr; }
+    .giris p { font-size: 1.2rem; }
+    nav { column-gap: .8rem; font-size: .9rem; }
+    #tema { padding-inline: .7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    h1 .harf { transition: none; }
+  }
+</style>
+<script>
+  // Sayfa çizilmeden önce temayı seç
+  (function () {
+    var t;
+    try { t = localStorage.getItem("tema"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "koyu" : "acik";
+    document.documentElement.dataset.tema = t;
+  })();
+</script>
+</head>
+<body>
+
+<header class="kapak">
+  <nav class="ic" aria-label="Ana menü">
+    <a href="#hakkimda">Hakkımda</a>
+    <a href="#projeler">Projeler</a>
+    <a href="#iletisim">İletişim</a>
+    <button id="tema" type="button">Koyu tema</button>
+  </nav>
+  <div class="ic giris">
+    <h1 id="isim">Ahmet Furkan Karpuzoglu</h1>
+    <p>Selçuk Üniversitesi’nde Bilgisayar Mühendisliği birinci sınıf öğrencisiyim. Python ve C++ ile yazılım geliştirmeyi öğreniyorum.</p>
+    <a class="dugme" href="#iletisim">Bana yaz</a>
+  </div>
+</header>
+
+<main class="ic">
+  <section id="hakkimda" class="iki">
+    <h2>Hakkımda</h2>
+    <div>
+    <p>Üniversitenin ilk yılındayım ve programlamayı proje yaparak öğreniyorum. Şu an üzerinde çalıştığım KuryeKalkan’da, motokurye kazalarını sensör verisinden fark etmeye çalışıyorum.</p>
+    <p>Sıradaki hedefim, programı gerçek sürüş verisiyle deneyip geliştirmek.</p>
+    <dl class="bilgi">
+      <div><dt>Üniversite</dt><dd>Selçuk Üniversitesi</dd></div>
+      <div><dt>Bölüm</dt><dd>Bilgisayar Mühendisliği</dd></div>
+      <div><dt>Sınıf</dt><dd>1. sınıf</dd></div>
+      <div><dt>Yazılım dilleri</dt><dd>Python, C++</dd></div>
+    </dl>
+    </div>
+  </section>
+
+  <section id="projeler" class="iki">
+    <h2>Projeler</h2>
+    <article class="proje">
+      <h3>KuryeKalkan</h3>
+      <p>Motokuryelerin geçirdiği kazaları ivmeölçer verisinden fark etmeyi amaçlayan bir Python programı.</p>
+
+      <h4>Nasıl çalışıyor?</h4>
+      <ol>
+        <li><strong>Veriyi okuyor.</strong> CSV dosyasındaki x, y, z ivme değerlerini satır satır alıyor, bozuk satırları atlıyor.</li>
+        <li><strong>Toplam ivmeyi hesaplıyor.</strong> Üç yönü tek bir büyüklükte birleştiriyor: <span style="white-space:nowrap">√(x² + y² + z²)</span></li>
+        <li><strong>Sınıflandırıyor.</strong> 25 m/s² üstünü düşme, 13 m/s² üstünü ani fren, kalanını normal sayıyor.</li>
+      </ol>
+
+      <h4>Örnek çıktı</h4>
+      <pre tabindex="0" aria-label="KuryeKalkan programının çıktısı"><code><span class="komut">py kurye_kalkan.py veri/ornek.csv</span>
+
+--- KuryeKalkan Özeti ---
+Satır sayısı: 1000
+Bozuk satır (atlandı): 0
+Düşme: 5
+Ani fren: 10
+Normal: 985
+En büyük ivme: 34.81 m/s² (satır 121)</code></pre>
+      <p class="not">Bu çıktı yapay test verisiyle alındı, program henüz gerçek sürüş verisiyle denenmedi. Kodlarken yapay zekâ aracından destek aldım.</p>
+      <p><a class="kod" href="https://github.com/furkankarpuzoglu/github_proje/tree/claude/project-thread-9xohma">Kodu GitHub’da incele</a></p>
+    </article>
+  </section>
+
+  <!-- SERTİFİKALAR: bilgiler gelince bu yorumu kaldır ve menüye linkini ekle
+  <section id="sertifikalar" class="iki">
+    <h2>Sertifikalar</h2>
+    <ul class="sertifikalar">
+      <li><h3>Sertifika adı</h3><p>Veren kurum, ay yıl</p></li>
+    </ul>
+  </section>
+  -->
+
+  <section id="iletisim" class="iki iletisim">
+    <h2>İletişim</h2>
+    <div>
+      <p class="posta"><a href="mailto:furkankarpuzoglu123@gmail.com">furkankarpuzoglu123@gmail.com</a></p>
+      <p class="sosyal">
+        <a href="https://github.com/furkankarpuzoglu">GitHub</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Tema düğmesi
+  var kok = document.documentElement, dugme = document.getElementById("tema");
+  function yaz() { dugme.textContent = kok.dataset.tema === "koyu" ? "Açık tema" : "Koyu tema"; }
+  dugme.addEventListener("click", function () {
+    kok.dataset.tema = kok.dataset.tema === "koyu" ? "acik" : "koyu";
+    try { localStorage.setItem("tema", kok.dataset.tema); } catch (e) {}
+    yaz();
+  });
+  yaz();
+
+  // İsimdeki harfler fare yaklaşınca yükselir
+  var isim = document.getElementById("isim"), metin = isim.textContent, harfler = [];
+  isim.setAttribute("aria-label", metin);
+  isim.textContent = "";
+  metin.split(" ").forEach(function (k, i) {
+    if (i) isim.append(" ");
+    var kelime = document.createElement("span");
+    kelime.className = "kelime";
+    kelime.setAttribute("aria-hidden", "true");
+    Array.from(k).forEach(function (h) {
+      var s = document.createElement("span");
+      s.className = "harf";
+      s.textContent = h;
+      kelime.append(s);
+      harfler.push(s);
+    });
+    isim.append(kelime);
+  });
+  if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    isim.addEventListener("pointermove", function (e) {
+      var kutu = isim.getBoundingClientRect();
+      harfler.forEach(function (s) {
+        var x = kutu.left + s.offsetLeft + s.offsetWidth / 2;
+        var y = kutu.top + s.offsetTop + s.offsetHeight / 2;
+        var g = Math.max(0, 1 - Math.hypot(e.clientX - x, e.clientY - y) / 180);
+        s.style.transform = "translateY(" + (-22 * g) + "px)";
+        s.style.color = g > .55 ? "var(--vurgu)" : "";
+      });
+    });
+    isim.addEventListener("pointerleave", function () {
+      harfler.forEach(function (s) { s.style.transform = s.style.color = ""; });
+    });
+  }
+</script>
+</body>
+</html>
